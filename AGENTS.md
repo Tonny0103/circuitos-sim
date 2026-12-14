@@ -23,3 +23,25 @@ Ao encerrar cada trabalho, crie um commit semântico no formato Conventional Com
 a mudança. Inclua somente os arquivos daquele trabalho e verifique o estado do Git
 antes e depois do commit. Não inclua alterações alheias nem faça push sem pedido
 explícito do usuário. Se o usuário pedir para não criar commit, respeite essa instrução.
+
+## Git Flow e versionamento semântico
+
+- Use `main` para versões publicadas e `dev` como branch de integração. Para trabalho
+  comum, crie uma branch `codex/feature/<tema>` a partir de `dev` e integre-a de volta
+  em `dev` quando aprovada. Preserve alterações preexistentes ao trocar de branch.
+- Prepare uma publicação em `codex/release/<versao>` a partir de `dev`, limitando-a a
+  estabilização, documentação e ajuste da versão. Ao concluir a publicação, integre
+  a release em `main` e `dev` e crie a tag `v<versao>` sobre o commit publicado.
+- Para correção urgente de uma versão já publicada, crie `codex/hotfix/<versao>` a
+  partir de `main`; depois integre a correção em `main` e `dev` e marque a nova versão.
+- Não faça merge, push, tag ou publicação sem autorização do usuário para essa etapa.
+  Criar branches e commits locais do trabalho solicitado faz parte do fluxo normal.
+- Adote SemVer (`MAJOR.MINOR.PATCH`) para versões publicadas: incremente MAJOR quando
+  houver incompatibilidade no contrato público, MINOR para funcionalidade compatível
+  e PATCH para correção compatível. Considere links compartilhados, formato de dados
+  e comportamento documentado ao avaliar compatibilidade. Antes de `1.0.0`, registre
+  explicitamente mudanças incompatíveis, pois a versão `0.x` ainda é instável.
+- Defina a próxima versão na preparação da release, não a cada commit. Mantenha
+  `package.json` e `package-lock.json` sincronizados. Use `feat:` e `fix:` para indicar
+  a intenção dos commits e `!` ou `BREAKING CHANGE:` para incompatibilidades; a
+  mensagem do commit não substitui a decisão de versionar e criar a tag da release.
