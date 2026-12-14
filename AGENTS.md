@@ -45,3 +45,19 @@ explícito do usuário. Se o usuário pedir para não criar commit, respeite ess
   `package.json` e `package-lock.json` sincronizados. Use `feat:` e `fix:` para indicar
   a intenção dos commits e `!` ou `BREAKING CHANGE:` para incompatibilidades; a
   mensagem do commit não substitui a decisão de versionar e criar a tag da release.
+
+## Pull requests e aprovação
+
+- Integre `codex/feature/*` em `dev`, e `codex/release/*` ou `codex/hotfix/*` em `main`,
+  por pull request. Não faça merge direto entre essas branches.
+- Ao preparar um PR, gere automaticamente um título semântico e uma descrição completa
+  a partir do diff e das verificações reais. Use as seções de
+  `.github/pull_request_template.md`: resumo, validação, impacto e riscos e
+  especificação relacionada. Remova instruções e campos vazios antes de abrir o PR.
+- Defina explicitamente a branch de destino ao criar o PR. Se usar GitHub CLI,
+  `gh pr create --base dev --fill` preenche título e corpo a partir dos commits;
+  revise e complemente o corpo antes de enviá-lo. Ao usar a integração GitHub,
+  envie título e descrição já preparados.
+- O usuário faz a decisão final de merge no GitHub, sem exigência de aprovação formal
+  de outro revisor. Não aprove PR em nome do usuário nem habilite auto-merge sem
+  pedido explícito. Aguarde a CI e a revisão do usuário antes de integrar.
