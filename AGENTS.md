@@ -15,3 +15,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Commits por trabalho
+
+Ao encerrar cada trabalho, crie um commit semântico no formato Conventional Commits
+(`feat:`, `fix:`, `docs:`, `test:`, `refactor:` ou `chore:`), com mensagem que descreva
+a mudança. Inclua somente os arquivos daquele trabalho e verifique o estado do Git
+antes e depois do commit. Não inclua alterações alheias nem faça push sem pedido
+explícito do usuário. Se o usuário pedir para não criar commit, respeite essa instrução.

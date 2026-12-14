@@ -66,6 +66,30 @@ Para manter o MVP em um pacote, a coordenação de persistência, diálogos e ex
 consolidada em `src/ui/Editor.tsx`, e os comandos de fios em `src/editor/commands.ts`.
 Esses comportamentos correspondem às tarefas mesmo quando o arquivo proposto foi consolidado.
 
+## Fluxo de trabalho com Speckit
+
+Para uma funcionalidade ou mudança de comportamento, use as skills do Speckit nesta ordem:
+
+1. `$speckit-specify` — descreva o problema, os cenários e os critérios de aceite em
+   `specs/<funcionalidade>/spec.md`. Revise a especificação antes de avançar.
+2. `$speckit-clarify` — use quando houver decisões importantes ainda ambíguas; as respostas
+   devem voltar para a especificação. `$speckit-checklist` é opcional para uma revisão
+   adicional dos requisitos.
+3. `$speckit-plan` — defina a abordagem técnica e confira sua conformidade com
+   `.specify/memory/constitution.md`. Revise o plano antes de gerar tarefas.
+4. `$speckit-tasks` — gere `tasks.md` com atividades ordenadas e verificáveis.
+5. `$speckit-analyze` — confira a consistência entre especificação, plano e tarefas.
+   Essa etapa apenas relata problemas; corrija os artefatos antes de implementar.
+6. `$speckit-implement` — execute as tarefas e marque as concluídas. Resolva as pendências
+   das checklists antes de iniciar a implementação.
+7. `$speckit-converge` — compare o código com os artefatos após a implementação. Se forem
+   acrescentadas tarefas, execute `$speckit-implement` novamente e repita a conferência.
+
+Ao concluir, execute as verificações da seção **Validar**, atualize a documentação afetada
+e faça um commit semântico. O arquivo `.specify/feature.json` aponta para a funcionalidade
+ativa; os artefatos que devem ser versionados ficam em `specs/`. Para a melhoria do desenho
+dos circuitos, a especificação inicial está em `specs/002-layout-esquematico/`.
+
 ## Validar
 
 ```sh
@@ -91,4 +115,4 @@ validada neste estado do projeto.
 ## Contribuir e licença
 
 Leia [CONTRIBUTING.md](CONTRIBUTING.md). Licença [MIT](LICENSE).
-As decisões, contratos e tarefas ficam versionados em `specs/001-simulador-circuitos-cc/`.
+As decisões, contratos e tarefas ficam versionados em `specs/` por funcionalidade.
